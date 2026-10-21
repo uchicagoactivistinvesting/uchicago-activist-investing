@@ -44,13 +44,10 @@
     else window.location.href = '/members';
   }
 
-  // Login page: already signed in goes straight to /members (which sends first-timers to /onboarding)
+  // Login page: never signs in on its own, even with a saved session; members
+  // always press Sign In
   var signin = document.getElementById('signin');
   if (signin) {
-    client.auth.getSession().then(function (r) {
-      if (r.data.session) window.location.replace('/members');
-    });
-
     signin.addEventListener('submit', function (e) {
       e.preventDefault();
       var email = signin.email.value.trim(), pw = signin.password.value;
