@@ -271,16 +271,12 @@ html.js .hero .hero__actions.a-fade.in { animation-duration: 1.1s; }
 .track {
   position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
   padding: 30px 24px 32px; background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--red);
-  transition: transform 0.45s var(--ease-reveal), box-shadow 0.45s var(--ease-reveal), background-color 0.35s ease;
 }
-.track:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(31, 16, 16, 0.13); }
 .track__icon {
   display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
   background: var(--red); color: var(--white); border: 1.5px solid var(--red); margin-bottom: 20px;
-  transition: background-color 0.35s ease, color 0.35s ease, transform 0.45s var(--ease-reveal);
 }
 .track__icon svg { width: 34px; height: 34px; display: block; }
-.track:hover .track__icon { background: var(--red-deep); border-color: var(--red-deep); transform: scale(1.06); }
 .track__title {
   font-size: clamp(16px, 1.2vw, 18px); line-height: 1.25; font-weight: 700; color: var(--ink); letter-spacing: 0;
   min-height: 2.4em; display: flex; align-items: center; justify-content: center;
@@ -435,9 +431,7 @@ html.js .hero .hero__actions.a-fade.in { animation-duration: 1.1s; }
    would make it look tiny. --s is computed per logo from the ink it actually
    covers -- see tools/build-placements.py, which writes this list. Edit the
    logos folder and re-run that script rather than hand-editing the markup. */
-/* The lift itself is written as `html.js .pl-firm:hover` in Motion polish below,
-   so it outranks the `.done` transform reset. */
-.pl-firm { display: flex; align-items: center; justify-content: center; transition: transform 0.45s var(--ease-reveal); }
+.pl-firm { display: flex; align-items: center; justify-content: center; }
 .pl-firm__logo {
   display: block; width: auto; max-width: 100%; object-fit: contain;
   height: calc(var(--s, 1) * var(--pl-h));
@@ -466,7 +460,7 @@ html.js .hero .hero__actions.a-fade.in { animation-duration: 1.1s; }
 }
 .speaker__portrait {
   width: 100%; aspect-ratio: 1; overflow: hidden;
-  border: 3px solid var(--red); background: var(--tint);
+  border: 2px solid rgba(119, 8, 14, 0.65); background: var(--tint);
 }
 .speaker__portrait img {
   width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block;
@@ -506,6 +500,33 @@ html.js .hero .hero__actions.a-fade.in { animation-duration: 1.1s; }
   .speaker__portrait { width: clamp(160px, 46vw, 220px); }
   .speaker__footer { flex-direction: column; align-items: center; justify-content: center; }
   .speaker__when { order: 0; text-align: center; }
+}
+
+/* Past events are compact vertical cards, kept side-by-side on wider screens. */
+.events-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 40px); max-width: 720px;
+}
+.events-grid .speaker {
+  max-width: none; margin: 0; display: flex; flex-direction: column; align-items: center;
+  gap: 0; padding: clamp(20px, 2.4vw, 30px); text-align: center;
+}
+.events-grid .speaker__portrait { width: clamp(180px, 20vw, 240px); }
+.events-grid .speaker__body { width: 100%; margin-top: clamp(18px, 2vw, 24px); text-align: center; }
+.events-grid .speaker__name { font-size: clamp(24px, 2vw, 30px); color: var(--ink); }
+.events-grid .speaker__firm {
+  margin-top: 12px; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.2;
+  color: var(--ink); font-weight: 600;
+}
+.events-grid .speaker__position {
+  margin-top: 5px; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.4;
+  color: var(--ink-soft);
+}
+.events-grid .speaker__more { margin-top: 14px; }
+
+@media (max-width: 720px) {
+  .events-grid { grid-template-columns: 1fr; max-width: 340px; }
+  .events-grid .speaker__portrait { width: clamp(180px, 58vw, 230px); }
 }
 
 /* --------------------------------------------------------------------------
@@ -779,22 +800,20 @@ html.js .page-hero__content {
   opacity: calc(1 - var(--ph-p, 0) * 0.85);
 }
 
-/* Cards and panels lift on hover. */
-html.js .track:hover { transform: translateY(-6px); }
-.card, .speaker {
+/* Team cards retain their hover treatment; event and advisor cards stay still. */
+.card {
   transition: transform 0.45s var(--ease-reveal), box-shadow 0.45s var(--ease-reveal);
 }
 .card { overflow: hidden; }
-html.js .card:hover, html.js .speaker:hover {
+html.js .card:hover {
   transform: translateY(-6px); box-shadow: 0 18px 40px rgba(31, 16, 16, 0.13);
 }
-html.js .pl-firm:hover { transform: translateY(-4px); }
 
-/* Photographs ease in a touch under the pointer. */
-.card__photo, .speaker__portrait img {
+/* Team portraits ease in a touch under the pointer. */
+.card__photo {
   transition: transform 0.7s var(--ease-reveal);
 }
-.card:hover .card__photo, .speaker:hover .speaker__portrait img { transform: scale(1.04); }
+.card:hover .card__photo { transform: scale(1.04); }
 
 /* Buttons and links. */
 .btn { transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-reveal), box-shadow 0.25s var(--ease-reveal); }
@@ -808,17 +827,14 @@ html.js .footer__icon:hover { transform: translateY(-2px); }
 @media (prefers-reduced-motion: reduce) {
   html.js .page-hero__img, html.js .page-hero__shade { animation: none; }
   html.js .page-hero__content { translate: none; opacity: 1; }
-  .card, .speaker, .card__photo, .speaker__portrait img,
+  .card, .card__photo,
   .btn, .footer__icon, .brand__mark, .card__linkedin { transition: none; }
-  html.js .card:hover, html.js .speaker:hover,
-  html.js .track:hover, html.js .pl-firm:hover,
+  html.js .card:hover,
   html.js .btn:hover, html.js .btn:focus-visible,
   .card__linkedin:hover, .card__linkedin:focus-visible,
   html.js .footer__icon:hover { transform: none; box-shadow: none; }
-  .card:hover .card__photo, .speaker:hover .speaker__portrait img,
+  .card:hover .card__photo,
   .header__logo:hover .brand__mark { transform: none; }
-  .track, .track__icon { transition: none; }
-  .track:hover { transform: none; }
   html { scroll-behavior: auto; }
   html.js .a-reveal, html.js .a-fade { opacity: 1; clip-path: none; animation: none; }
   html.js #main, html.js .footer { opacity: 1; transition: none; }
