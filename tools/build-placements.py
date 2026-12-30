@@ -63,6 +63,8 @@ NAMES = {
     "yc": "Y Combinator",
     "hyperflex": "Hyperflex",
     "etched": "Etched",
+    "point72": "Point72",
+    "bankofamerica": "Bank of America",
 }
 
 # Stems to leave off the page. Use this when two files are the same firm and you
@@ -85,7 +87,7 @@ NUDGE = {
 ORDER = [
     "coatue", "pwp", "rbc", "walleye", "truebluepartners", "hyperflex", "yc",
     "blackopalventures", "shcm", "arcadiainvestmentpartners", "secondsummit",
-    "scholdings", "etched",
+    "scholdings", "etched", "point72", "bankofamerica",
 ]
 
 # When the same firm exists in several formats, keep the best one.
